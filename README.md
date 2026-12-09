@@ -95,13 +95,12 @@ Create the Vensim data files (`inputtimeseries.vdfx`, `validationtimeseries.vdfx
 | 5. Model fit | `Canada_projection_rsquared.cmd` | `squaredrun.csv` | `r squared.Rmd` | `Figure S3.svg`, `Table S4.csv` |
 | 6. Projections | `Canada_projection_sensitivity.cmd` (with measurement noise) | `baserun.csv`, `optimisticrun.csv`, `pessimisticrun.csv` | `projection plot - Noise.Rmd` | `Figure 1.svg`, `Table S6.csv` |
 | 7. Peer recovery strength | `PeerRecovery_check.cmd` | `PeerSIcheck.csv` (best fit, base scenario) and `BestFit_<strategy>20.csv` | | strength in `PeerRecovery{10,20,50}.cin` = −ln(0.9, 0.8, 0.5) / ln(SI on remission relative in 2029) |
-| 8. Single strategies | `Canada_Interventions_Sensitivity_Noise{10,20,50}.cmd` | `Pol_Base_singles{XX}.csv`, `Pol_<strategy>_sens{XX}.csv` | `interventions plot_Noise{10,20,50}.Rmd` | `Figure 2.svg` (20%), `Figure S4.svg` (10%), `Figure S5.svg` (50%), each with `_2036 values.csv` |
-| | | | `interventions_IO Rx separation.Rmd` (20%) | `Table S7.csv` |
-| 9. Strategy combinations | `Canada_Interventions_Sensitivity_Package_Noise{10,20,50}.cmd` | `Pol_Base_packages{XX}.csv`, `<Use/OUD/ODD/Top3/All>Package{XX}.csv` | `interventions plot_combined{10,20,50}.Rmd` | `Figure 3.svg` (20%), `Figure S6.svg` (10%), `Figure S7.svg` (50%), each with `_2036 values.csv` |
+| 8. Individual strategies | `Canada_Interventions_Sensitivity_Noise{10,20,50}.cmd` | `Pol_Base_singles{XX}.csv`, `Pol_<strategy>_sens{XX}.csv` | `interventions plot_Noise{10,20,50}.Rmd`; `interventions_IO Rx separation.Rmd` (20%) | `Figure 2.svg` (20%), `Figure S4.svg` (10%), `Figure S5.svg` (50%), each with `_2036 values.csv`; `Table S7.csv` |
+| 9. Combined strategies | `Canada_Interventions_Sensitivity_Package_Noise{10,20,50}.cmd` | `Pol_Base_packages{XX}.csv`, `<Use/OUD/ODD/Top3/All>Package{XX}.csv` | `interventions plot_combined{10,20,50}.Rmd` | `Figure 3.svg` (20%), `Figure S6.svg` (10%), `Figure S7.svg` (50%), each with `_2036 values.csv` |
 
 - **Steps 1–2 are optional.** Their outputs (`Canada_main_full.out`, `Canada_main_MC.out`, `Canada_main_MC_MCMC_sample_frac.tab`) are included, so steps 3–9 can be run directly. `Canada_main_full.cmd` starts from `Canada_main_MC.out` and then reads `MMTNoInitCorrection.cin` and `BoundsStart.cin`.
 - **Exact reproduction:** use the provided `Canada_main_MC_MCMC_sample_frac.tab`. `MCMC sub sample_Canada.Rmd` selects the same 5,000 draws (`set.seed(1)`) only from the same `Canada_main_MC_MCMC_sample.tab`.
-- **Strategy combinations** are the top three single strategies (20%) for each outcome in 2036 (the same three are obtained with cumulative 2026–2036 effects): use (DivRxInit, HInit, RxRate), OUD (DevOUD, ReturntoOUD, PeerRec), overdose deaths (FentODRisk, NxKits, ODwitnessed); Top3 is the best strategy for each outcome (RxRate, ReturntoOUD, FentODRisk); All combines the twelve.
+- **Combined strategies** are the top three individual strategies (20%) for each outcome in 2036 (the same three are obtained with cumulative 2026–2036 effects): use (DivRxInit, HInit, RxRate), OUD (DevOUD, ReturntoOUD, PeerRec), overdose deaths (FentODRisk, NxKits, ODwitnessed); Top3 is the best strategy for each outcome (RxRate, ReturntoOUD, FentODRisk); All combines the twelve.
 - **Where the R scripts look:** the command files write their CSVs to this folder. The R scripts look in `results/` first and then in this folder, so the files can stay where Vensim writes them or be moved to `results/`.
 - The R scripts create the `.svg` figures. The values behind each figure are in `results/` and in the `_2036 values.csv` files.
 - Figure S1 (model structure) and Tables S2–S3 are not produced by code. Table S1 is written by hand; its end values come from `ProjEndVals.Rmd`.
@@ -135,5 +134,3 @@ Create the Vensim data files (`inputtimeseries.vdfx`, `validationtimeseries.vdfx
 ## Acknowledgements
 
 This work was funded by the **Public Health Agency of Canada (PHAC)**, which provided data, subject matter expertise, and input into study design and interpretation.
-
-Model development and analyses were conducted by the Mass General Brigham research team.
