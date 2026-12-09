@@ -1060,15 +1060,15 @@ Nx kits distributed PWURx NP or OUD=
 	                  - Fraction Nx kits to NDHU Rx OUD with PY heroin and HUD )
 	~	kits
 	~	The estimated number of naloxone kits distributed by harm reduction \
-		programs and through mail and retail channels (IQVIA) to PWURx NP or OUD.
+		programs and through mail and retail channels to PWURx NP or OUD.
 	|
 
 Nx kits distributed NDHU Rx OUD with PY heroin and HUD=
 	Nx kits distributed net * Fraction Nx kits to NDHU Rx OUD with PY heroin and HUD
 	~	kits
 	~	The estimated number of naloxone kits distributed by harm reduction \
-		programs and through mail and retail channels (IQVIA) to NDHU Rx OUD with \
-		PY heroin and HUD. [Source: IQVIA, Wheeler 2015]
+		programs and through mail and retail channels to NDHU Rx OUD with \
+		PY heroin and HUD.
 	|
 
 NormErr[TSElm]=
@@ -1363,7 +1363,7 @@ Tx seeking fraction by med Rx OUD[MMT]  =
 	|
 
 Nx kit distribution efficiency = 0.0001
-	~	person/kit [0.0005,0.005]
+	~	person/kit [0.0001,0.003]
 	~	[ACAL] The efficiency with which naloxone is distributed to the right \
 		people and places. The larger this value, the faster saturation is reached \
 		(i.e. probability of bystander naloxone availability --> 100%). An \
@@ -1434,7 +1434,7 @@ Nx kits per utilization event=
 Nx kits per 100k population NDHU Rx OUD with PY heroin and HUD=
 	Nx kits distributed NDHU Rx OUD with PY heroin and HUD / Population * 100000
 	~	kits/person
-	~	The number of naloxone kits (measured either in kits or in Rx, from IQVIA) \
+	~	The number of naloxone kits (measured either in kits or in Rx) \
 		per 100k population to people who are likely to reverse overdoses among \
 		NDHU Rx OUD with PY heroin and HUD (e.g. NDHU Rx OUD with PY heroin and \
 		HUD themselves, family and community members thereof, etc.).
@@ -1452,7 +1452,7 @@ Probability Nx bystander Rx=
 Nx kits per 100k population PWURx NP or OUD=
 	Nx kits distributed PWURx NP or OUD / Population * 100000
 	~	kits/person
-	~	The number of naloxone kits (measured either in kits or in Rx, from IQVIA) \
+	~	The number of naloxone kits (measured either in kits or in Rx) \
 		per 100k population to people who are likely to reverse overdoses among \
 		PWURx NP or OUD (e.g. PWURx NP or OUD themselves, family and community \
 		members thereof, etc.).
@@ -5210,7 +5210,7 @@ Projection input data[PtRx]:INTERPOLATE::=
 	Patients receiving opioid prescription annual IQVIA/unit Patients receiving opioid prescription annual\
 		 ~~|
 Projection input data[NxKD]:INTERPOLATE::=
-	Nx kits distributed HR IQVIA/unit Nx kits distributed net ~~|
+	IMP DATA Nx kits distributed HR/unit Nx kits distributed net ~~|
 Projection input data[ADF]:INTERPOLATE::=
 	ADF fraction of prescribed Rx opioids base ~~|
 Projection input data[RxPP]:INTERPOLATE::=
@@ -5516,12 +5516,12 @@ Heroin price index  =
 	~	Price of heroin relative to model initiation, plus projections into future.
 	|
 
-Nx kits distributed HR IQVIA
+IMP DATA Nx kits distributed HR
 	~	kits
 	~	The estimated number of kits distributed by harm reduction programs and \
 		through mail and retail channels. [Canadian source: provincial and \
 		territorial representatives and their public webpages, 2012-2024 \
-		(supplement Table S2)] [US SOURCE: IQVIA, Wheeler 2015]
+		(supplement Table S2)]
 	|
 
 Switch for no fentanyl=
@@ -6054,8 +6054,7 @@ IMP DATA Tx point patients OAT MMT:INTERPOLATE:
 		initial MOUD stocks (2009 value). 2009-2015: backcast from the IQVIA \
 		mid-2015 value at 5% per year (IQVIA misses pharmacy-compounded methadone \
 		before 2014); from mid-2015: IQVIA monthly patients. Same series as the \
-		methadone calibration target and capacity (see Data imported into \
-		Vensim.xlsx, sheet MMT backcast). [Source: IQVIA TPT; Ontario and BC \
+		methadone calibration target and capacity. [Source: IQVIA TPT; Ontario and BC \
 		ministry data for the growth rate]
 	|
 
@@ -7028,7 +7027,7 @@ Naloxone Kits Distributed (Input)
 1,121,120,101,0,0,0,0,0,128,1,-1--1--1,,1|(0,0)|
 10,122,Remission fraction in Tx MMT,1764,717,48,33,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
 1,123,122,101,0,0,0,0,0,128,1,-1--1--1,,1|(0,0)|
-10,124,Nx kits distributed HR IQVIA,2263,-191,61,24,8,3,0,2,0,0,0,0,-1--1--1,0-0-0,|||0-0-255,0,0,0,0,0,0
+10,124,IMP DATA Nx kits distributed HR,2263,-191,61,24,8,3,0,2,0,0,0,0,-1--1--1,0-0-0,|||0-0-255,0,0,0,0,0,0
 10,125,Nx kits distributed PWURx NP or OUD,2167,-100,61,24,8,3,0,0,0,0,0,0,0,0,0,0,0,0
 10,126,Nx kits distributed NDHU Rx OUD with PY heroin and HUD,2336,-96,61,24,8,3,0,0,0,0,0,0,0,0,0,0,0,0
 10,127,Fraction Nx kits to NDHU Rx OUD with PY heroin and HUD,2251,-31,64,24,8,3,0,2,0,0,0,0,-1--1--1,0-0-0,|||0-128-0,0,0,0,0,0,0
@@ -9520,7 +9519,7 @@ Be sure to include end date on street supply shock!
 10,220,Projection curve end time prescriptions per person,1895,-159,84,36,8,3,0,0,0,0,0,0,0,0,0,0,0,0
 1,221,219,13,0,0,0,0,0,128,1,-1--1--1,,1|(0,0)|
 1,222,220,12,0,0,0,0,0,128,1,-1--1--1,,1|(0,0)|
-10,223,Nx kits distributed HR IQVIA,294,-649,76,28,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||0-0-255,0,0,0,0,0,0
+10,223,IMP DATA Nx kits distributed HR,294,-649,76,28,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||0-0-255,0,0,0,0,0,0
 1,224,223,43,0,0,0,0,0,128,0,-1--1--1,,1|(0,0)|
 10,225,Nx kits distributed net,834,-675,56,28,8,3,0,0,0,0,0,0,0,0,0,0,0,0
 1,226,68,225,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|

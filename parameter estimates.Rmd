@@ -40,7 +40,7 @@ param_labels <- tibble::tribble(
   "Net quit rate heroin with Rx OUD",                         "Net quit rate heroin with Rx OUD",                                       "1/Year",
   "Net quit rate NDHU",                                       "Net quit rate NDHU",                                                     "1/Year",
   "Net quit rate Rx NP",                                  "Net quit rate Rx use not as prescribed",                                 "1/Year",
-  "Nx kit distribution efficiency",                           "Nx kit distribution efficiency",                                         "Dmnl",
+  "Nx kit distribution efficiency",                           "Nx kit distribution efficiency",                                         "person/kit",
   "Overdose rate base HUD",                                   "Overdose rate base HUD",                                                 "1/Year",
   "Overdose rate NDHU relative to HUD",                       "Overdose rate NDHU relative to HUD",                                     "Dmnl",  
   "Overdose rate base Rx NP",                             "Overdose rate base Rx use not as prescribed",                            "1/Year",
